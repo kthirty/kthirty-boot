@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="sys_menu_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="sys_menu"/></not>
+        </preConditions>
+        <createTable tableName="sys_menu" remarks="菜单">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+            <column name="name" type="varchar(32)" remarks="菜单名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="varchar(30)" remarks="类型">
+                <constraints nullable="false"/>
+            </column>
+            <column name="permission" type="varchar(100)" remarks="权限标识"/>
+            <column name="meta" type="varchar(200)" remarks="元数据"/>
+            <column name="parent_id" type="varchar(32)" defaultValue="0" remarks="上级ID"/>
+            <column name="sort" type="int(2)" defaultValue="0" remarks="排序"/>
+            <column name="path" type="varchar(100)" remarks="路由路径"/>
+            <column name="component" type="varchar(100)" remarks="前端组件"/>
+            <column name="component_name" type="varchar(100)" remarks="组件名"/>
+            <column name="icon" type="varchar(100)" remarks="图标"/>
+            <column name="description" type="varchar(255)" remarks="描述"/>
+            <column name="status" type="varchar(20)" remarks="状态"/>
+            <column name="show" type="varchar(20)" remarks="是否显示"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

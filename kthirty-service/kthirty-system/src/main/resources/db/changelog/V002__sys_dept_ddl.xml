@@ -4,29 +4,28 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="sys_dept" author="KTHIRTY">
+    <changeSet id="sys_dept_ddl" author="KTHIRTY">
         <preConditions onFail="MARK_RAN">
-            <not>
-                <tableExists tableName="sys_dept"/>
-            </not>
+            <not><tableExists tableName="sys_dept"/></not>
         </preConditions>
         <createTable tableName="sys_dept" remarks="部门信息">
             <column name="id" type="varchar(32)" remarks="主键">
                 <constraints primaryKey="true"/>
             </column>
-            <column name="create_by" remarks="创建人" type="varchar(32)"/>
-            <column name="update_by" remarks="更新人" type="varchar(32)"/>
-            <column name="create_date" remarks="创建时间" type="timestamp" defaultValueDate="current_timestamp"/>
-            <column name="update_date" remarks="更新时间" type="timestamp" defaultValueDate="current_timestamp"/>
-            <column name="deleted" remarks="删除标记" type="tinyint" defaultValueBoolean="false"/>
-            <column name="status" remarks="状态(1/0)" type="varchar(10)"/>
-            <column name="category" remarks="机构类型10公司，20组织机构，30岗位" type="int(2)"/>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+            <column name="status" type="varchar(10)" remarks="状态(1/0)"/>
+            <column name="category" type="int(2)" remarks="机构类型"/>
             <column name="parent_id" type="varchar(32)" remarks="上级部门ID"/>
             <column name="name" type="varchar(200)" remarks="部门名称"/>
             <column name="code" type="varchar(32)" remarks="部门代码"/>
             <column name="sort" type="int(2)" remarks="排序"/>
             <column name="description" type="varchar(255)" remarks="描述"/>
-            <column name="level" type="int" remarks="岗位层级"/>
+            <column name="level" type="int" remarks="层级"/>
         </createTable>
     </changeSet>
+
 </databaseChangeLog>

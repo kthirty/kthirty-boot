@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="sys_role_menu_rl_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="sys_role_menu_rl"/></not>
+        </preConditions>
+        <createTable tableName="sys_role_menu_rl" remarks="角色菜单关联">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="role_id" type="varchar(32)" remarks="角色ID"/>
+            <column name="menu_id" type="varchar(32)" remarks="菜单ID"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="sys_user_role_rl_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="sys_user_role_rl"/></not>
+        </preConditions>
+        <createTable tableName="sys_user_role_rl" remarks="用户角色关联">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="role_id" type="varchar(32)" remarks="角色ID"/>
+            <column name="user_id" type="varchar(32)" remarks="用户ID"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="sys_user_dept_rl_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="sys_user_dept_rl"/></not>
+        </preConditions>
+        <createTable tableName="sys_user_dept_rl" remarks="用户部门岗位关联">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="dept_id" type="varchar(32)" remarks="部门ID"/>
+            <column name="user_id" type="varchar(32)" remarks="用户ID"/>
+            <column name="post_id" type="varchar(32)" remarks="岗位ID"/>
+            <column name="is_main" type="varchar(10)" defaultValue="0" remarks="是否主岗位(1/0)"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

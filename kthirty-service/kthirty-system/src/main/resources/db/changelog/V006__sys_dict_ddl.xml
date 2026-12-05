@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="sys_dict_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="sys_dict"/></not>
+        </preConditions>
+        <createTable tableName="sys_dict" remarks="字典类型">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="code" type="varchar(32)" remarks="字典编码">
+                <constraints nullable="false" unique="true" uniqueConstraintName="sys_dict_uni_code"/>
+            </column>
+            <column name="name" type="varchar(100)" remarks="字典名称"/>
+            <column name="description" type="varchar(200)" remarks="描述"/>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+        </createTable>
+        <createIndex tableName="sys_dict" indexName="sys_dict_code">
+            <column name="code"/>
+        </createIndex>
+        <createTable tableName="sys_dict_item" remarks="字典项">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="code" type="varchar(32)" remarks="字典编码">
+                <constraints nullable="false"/>
+            </column>
+            <column name="value" type="varchar(100)" remarks="字典值"/>
+            <column name="label" type="varchar(100)" remarks="字典标签"/>
+            <column name="description" type="varchar(200)" remarks="描述"/>
+            <column name="weight" type="int" remarks="排序"/>
+            <column name="status" type="varchar(10)" remarks="状态"/>
+            <column name="parent_id" type="varchar(32)" defaultValue="0" remarks="父ID"/>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+        </createTable>
+        <createIndex tableName="sys_dict_item" indexName="sys_dict_item_code">
+            <column name="code"/>
+        </createIndex>
+        <createIndex tableName="sys_dict_item" indexName="sys_dict_item_code_value">
+            <column name="code"/>
+            <column name="value"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

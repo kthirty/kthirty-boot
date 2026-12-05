@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="sys_base_dml" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="sys_user"/>
+            <sqlCheck expectedResult="0">select count(*) from sys_user where id = '1'</sqlCheck>
+        </preConditions>
+        <insert tableName="sys_user">
+            <column name="id" value="1"/>
+            <column name="username" value="admin"/>
+            <column name="code" value="000000"/>
+            <column name="real_name" value="管理员"/>
+            <column name="password" value="c960a34ba5d72761ff1957005eded603d8f6c822"/>
+        </insert>
+        <insert tableName="sys_role">
+            <column name="id" value="1"/>
+            <column name="code" value="administrator"/>
+            <column name="name" value="超级管理员"/>
+        </insert>
+        <insert tableName="sys_user_role_rl">
+            <column name="id" value="1"/>
+            <column name="role_id" value="1"/>
+            <column name="user_id" value="1"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

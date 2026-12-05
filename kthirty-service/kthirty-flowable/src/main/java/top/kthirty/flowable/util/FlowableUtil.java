@@ -171,8 +171,25 @@ public class FlowableUtil {
                     return attr.toBean(FlowButton.class);
                 }).collect(Collectors.toList());
     }
-    public static String getFormKey(Activity activity){
-        return (activity instanceof UserTask userTask) ? userTask.getFormKey() : null;
+    public static String getFormKey(Activity activity) {
+        return activity instanceof UserTask userTask ? userTask.getFormKey() : null;
+    }
+
+    public static String getStartFormKey(BpmnModel bpmnModel) {
+        for (FlowElement element : bpmnModel.getMainProcess().getFlowElements()) {
+            if (element instanceof StartEvent startEvent) {
+                String formKey = startEvent.getFormKey();
+                if (StrUtil.isNotBlank(formKey)) {
+                    return formKey;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** 用户任务 formKey；未配置时沿用开始节点 formKey */
+    public static String resolveTaskFormKey(BpmnModel bpmnModel, UserTask userTask) {
+        return StrUtil.blankToDefault(getFormKey(userTask), getStartFormKey(bpmnModel));
     }
 
     /**

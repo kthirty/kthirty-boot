@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="dev_form_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="dev_form"/></not>
+        </preConditions>
+        <createTable tableName="dev_form" remarks="在线表单">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+            <column name="table_name" type="varchar(32)" remarks="表名">
+                <constraints nullable="false"/>
+            </column>
+            <column name="remarks" type="varchar(255)" remarks="备注"/>
+            <column name="table_type" type="varchar(2)" defaultValue="1" remarks="表类型"/>
+            <column name="list_type" type="varchar(2)" defaultValue="1" remarks="列表类型"/>
+            <column name="is_db_sync" type="tinyint" defaultValueBoolean="false" remarks="是否已同步库表"/>
+            <column name="tree_parent_field" type="varchar(32)" remarks="树形父级字段"/>
+            <column name="tree_label_field" type="varchar(32)" remarks="树形显示字段"/>
+            <column name="tree_sort_field" type="varchar(32)" remarks="树形排序字段"/>
+            <column name="tree_root_value" type="varchar(32)" defaultValue="0" remarks="树形根节点值"/>
+        </createTable>
+        <createTable tableName="dev_form_item" remarks="在线表单字段">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="form_id" type="varchar(32)" remarks="表单ID"/>
+            <column name="column_name" type="varchar(32)" remarks="列名"/>
+            <column name="column_type" type="varchar(32)" remarks="列类型"/>
+            <column name="column_length" type="int" remarks="列长度"/>
+            <column name="column_point_length" type="int" remarks="小数位"/>
+            <column name="column_default_val" type="varchar(32)" remarks="默认值"/>
+            <column name="column_nullable" type="tinyint" defaultValueBoolean="false" remarks="可空"/>
+            <column name="column_remarks" type="varchar(255)" remarks="列备注"/>
+            <column name="field_type" type="varchar(20)" remarks="Java类型"/>
+            <column name="field_attribute" type="varchar(2)" remarks="字段属性"/>
+            <column name="dict_code" type="varchar(32)" remarks="字典编码"/>
+            <column name="form_component" type="varchar(20)" remarks="表单组件"/>
+            <column name="form_required" type="tinyint" defaultValueBoolean="false" remarks="必填"/>
+            <column name="form_regexp" type="varchar(32)" remarks="正则"/>
+            <column name="weight" type="int" defaultValueNumeric="0" remarks="排序"/>
+            <column name="is_show_query" type="tinyint" defaultValueBoolean="true" remarks="查询显示"/>
+            <column name="query_component" type="varchar(20)" remarks="查询组件"/>
+            <column name="is_show_form" type="tinyint" defaultValueBoolean="true" remarks="表单显示"/>
+            <column name="is_show_list" type="tinyint" defaultValueBoolean="true" remarks="列表显示"/>
+            <column name="is_allow_sort" type="tinyint" defaultValueBoolean="true" remarks="允许排序"/>
+            <column name="is_readonly" type="tinyint" defaultValueBoolean="false" remarks="只读"/>
+            <column name="foreign_key_main_table" type="varchar(32)" remarks="外键主表"/>
+            <column name="foreign_key_main_column" type="varchar(32)" remarks="外键主表字段"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

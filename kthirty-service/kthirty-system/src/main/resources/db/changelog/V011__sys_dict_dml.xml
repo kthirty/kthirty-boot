@@ -4,7 +4,7 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="20260115__init_dict" author="admin">
+    <changeSet id="sys_dict_dml" author="KTHIRTY">
         <preConditions onFail="MARK_RAN">
             <tableExists tableName="sys_dict"/>
             <tableIsEmpty tableName="sys_dict"/>

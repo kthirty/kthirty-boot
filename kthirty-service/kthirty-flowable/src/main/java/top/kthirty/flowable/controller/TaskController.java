@@ -105,7 +105,7 @@ public class TaskController extends BaseController {
         BpmnModel bpmnModel = FlowableUtil.getBpmnModel(task.getProcessDefinitionId());
         UserTask flowElement = (UserTask) bpmnModel.getFlowElement(task.getTaskDefinitionKey());
         return FlowCompletePre.builder()
-                .formKey(FlowableUtil.getFormKey(flowElement))
+                .formKey(FlowableUtil.resolveTaskFormKey(bpmnModel, flowElement))
                 .handleButtons(FlowableUtil.getHandleButtons(flowElement))
                 .build();
     }

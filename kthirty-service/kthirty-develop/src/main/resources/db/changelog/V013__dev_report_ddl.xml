@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="dev_report_ddl" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists tableName="dev_report"/></not>
+        </preConditions>
+        <createTable tableName="dev_report" remarks="在线报表">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="create_by" type="varchar(32)" remarks="创建人"/>
+            <column name="update_by" type="varchar(32)" remarks="更新人"/>
+            <column name="create_date" type="timestamp" defaultValueDate="current_timestamp" remarks="创建时间"/>
+            <column name="update_date" type="timestamp" defaultValueDate="current_timestamp" remarks="更新时间"/>
+            <column name="deleted" type="tinyint" defaultValueBoolean="false" remarks="删除标记"/>
+            <column name="code" type="varchar(64)" remarks="报表编码">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="varchar(128)" remarks="报表名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="report_sql" type="text" remarks="报表SQL"/>
+            <column name="is_page" type="varchar(1)" defaultValue="1" remarks="是否分页"/>
+            <column name="ds_key" type="varchar(64)" remarks="数据源Key"/>
+            <column name="remarks" type="varchar(255)" remarks="备注"/>
+        </createTable>
+        <createTable tableName="dev_report_item" remarks="在线报表字段">
+            <column name="id" type="varchar(32)" remarks="主键">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="report_id" type="varchar(32)" remarks="报表ID"/>
+            <column name="column_name" type="varchar(64)" remarks="字段名"/>
+            <column name="column_remarks" type="varchar(255)" remarks="字段备注"/>
+            <column name="field_type" type="varchar(32)" remarks="字段类型"/>
+            <column name="dict_code" type="varchar(32)" remarks="字典编码"/>
+            <column name="weight" type="int" defaultValueNumeric="0" remarks="排序"/>
+            <column name="is_show_query" type="varchar(1)" defaultValue="0" remarks="是否搜索"/>
+            <column name="query_component" type="varchar(20)" remarks="搜索组件"/>
+            <column name="is_show_list" type="varchar(1)" defaultValue="1" remarks="列表显示"/>
+            <column name="is_allow_sort" type="varchar(1)" defaultValue="0" remarks="允许排序"/>
+            <column name="list_component" type="varchar(20)" remarks="列表组件"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
