@@ -4,12 +4,14 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.ObjUtil;
+import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import top.kthirty.core.db.base.service.BaseServiceImpl;
+import top.kthirty.core.secure.util.PasswordUtil;
 import top.kthirty.system.entity.User;
 import top.kthirty.system.entity.UserDeptRl;
 import top.kthirty.system.entity.UserRoleRl;
@@ -43,10 +45,20 @@ public class UserServiceImpl extends BaseServiceImpl<UserMapper, User> implement
 
     @Override
     public boolean save(User entity) {
+        encryptPassword(entity);
         boolean userSave = super.save(entity);
         Assert.isTrue(userSave, "save user error");
         this.saveUserRl(entity, false);
         return true;
+    }
+
+    /** 空密码不更新；明文按登录同一算法加密。 */
+    private void encryptPassword(User entity) {
+        if (StrUtil.isBlank(entity.getPassword())) {
+            entity.setPassword(null);
+            return;
+        }
+        entity.setPassword(PasswordUtil.encrypt(entity.getPassword()));
     }
 
     /**
@@ -79,6 +91,7 @@ public class UserServiceImpl extends BaseServiceImpl<UserMapper, User> implement
 
     @Override
     public boolean updateById(User entity) {
+        encryptPassword(entity);
         boolean updateUser = super.updateById(entity);
         Assert.isTrue(updateUser, "update user error");
         this.saveUserRl(entity, true);
