@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="oos_menu_dml" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="sys_menu"/>
+            <sqlCheck expectedResult="1">SELECT COUNT(*) FROM sys_menu WHERE component = '/develop/form/list'</sqlCheck>
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM sys_menu WHERE component = '/oos/file/list'</sqlCheck>
+        </preConditions>
+        <sql>
+            INSERT INTO sys_menu (name, type, permission, parent_id, sort, path, component, description, status, meta, create_by, create_date, update_by, update_date, deleted, id, component_name, icon, `show`) VALUES ('OosFile', 'menu', null, '369246783473266688', null, '/oos/list', '/oos/file/list', null, '1', '{"icon": "carbon:cloud-upload", "title": "对象存储", "keepAlive": true}', 'admin', '2026-12-07 22:56:24.000', 'admin', '2026-12-07 22:56:24.000', 0, '487561517826625536', null, null, null);
+            INSERT INTO sys_role_menu_rl (role_id, menu_id, id) VALUES ('1', '487561517826625536', '487561517826625536');
+        </sql>
+    </changeSet>
+
+    <changeSet id="oos_menu_grant" author="KTHIRTY">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">SELECT COUNT(*) FROM sys_menu WHERE component = '/oos/file/list'</sqlCheck>
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM sys_role_menu_rl rl INNER JOIN sys_menu m ON m.id = rl.menu_id WHERE m.component = '/oos/file/list' AND rl.role_id = '1'</sqlCheck>
+        </preConditions>
+        <sql>
+            INSERT INTO sys_role_menu_rl (role_id, menu_id, id) VALUES ('1', '487561517826625536', '487561517826625536');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
